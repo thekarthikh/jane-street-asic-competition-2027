@@ -1,0 +1,33 @@
+; UART 8-N-1, LSB first, fixed demonstration byte 0xA5.
+; uo_out[0] is TX. Each DELAY is the programmed bit period minus one.
+SET R0, 0
+OUT R0
+DELAY 3
+SET R0, 1
+OUT R0
+DELAY 3
+SET R0, 0
+OUT R0
+DELAY 3
+SET R0, 1
+OUT R0
+DELAY 3
+SET R0, 0
+OUT R0
+DELAY 3
+SET R0, 0
+OUT R0
+DELAY 3
+SET R0, 1
+OUT R0
+DELAY 3
+SET R0, 0
+OUT R0
+DELAY 3
+SET R0, 1
+OUT R0
+DELAY 3
+SET R0, 1
+OUT R0
+DELAY 3
+HALT

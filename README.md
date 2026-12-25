@@ -23,4 +23,3 @@ This repository was initialized from the official `ttihp-verilog-template` main 
 The differentiator is a small deterministic VM with firmware-visible timing and event primitives: `DELAY`, `WAIT`, `WAIT_EDGE`, and `CAPTURE` allow protocols to be expressed as event/timing programs, while `SETDIR` and `OUT_IO` support open-drain and half-duplex buses. A single engine is the baseline because it minimizes area and verification surface; concurrency is deferred until physical results show margin.
 
 See [docs/ISA.md](docs/ISA.md) for the complete encoding and loader contract. See [docs/verification.md](docs/verification.md) for the verification plan and current evidence.
-

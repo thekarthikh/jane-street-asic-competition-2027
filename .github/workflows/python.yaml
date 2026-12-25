@@ -1,0 +1,18 @@
+name: python-toolchain
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  python:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tools -p 'test_*.py' -v
+      - run: python -m py_compile tools/logiclabs.py tools/test_logiclabs.py
+      - name: Assemble all firmware
+        shell: bash
+        run: |
+          for f in firmware/*.asm; do python tools/logiclabs.py "$f" >/dev/null; done
