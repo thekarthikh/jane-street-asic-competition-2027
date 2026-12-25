@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, ReadOnly
 from logiclabs import assemble, VM
 
 RUN, HALT, PC_RESET, LOAD = 2, 4, 8, 1
@@ -42,7 +42,7 @@ async def test_reset_and_loader(dut):
 async def test_alu_registers_and_outputs(dut):
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start()); await reset(dut)
     await run_program(dut, "SET R0, 0x0f\nSET R1, 1\nADD R0, R0, R1\nXOR R0, R0, R1\nOUT R0\nSET R2, 0xa5\nOUT_IO R2\nSET R3, 0xff\nSETDIR R3\nHALT")
-    assert int(dut.uo_out.value) == 0x0f
+    assert int(dut.uo_out.value) == 0x11
     assert int(dut.uio_out.value) == 0xa5 and int(dut.uio_oe.value) == 0xff
 
 @cocotb.test()
@@ -132,7 +132,8 @@ async def test_randomized_differential_trace(dut):
     model=VM(); model.mem[:len(words)]=words
     dut.ui_in.value=RUN; await ClockCycles(dut.clk,1); dut.ui_in.value=0
     for _ in range(80):
-        model.step(0,0); await ClockCycles(dut.clk,1)
+        model.step(0,0); await ClockCycles(dut.clk,1); await ReadOnly()
         assert int(dut.uo_out.value)==model.out
         assert int(dut.uio_out.value)==model.io_out
         assert int(dut.uio_oe.value)==model.io_oe
+
