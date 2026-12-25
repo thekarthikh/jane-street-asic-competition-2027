@@ -19,6 +19,18 @@ Generated 2026-12-25.
   not executed locally because no simulator is installed.
 - Independent Python toolchain CI added at `.github/workflows/python.yaml`.
 
+## GitHub Actions evidence
+
+Repository: `thekarthikh/jane-street-asic-competition-2027`
+
+- Commit `1810eed092a07592ffcdbc7755fc5e3626e70ec4`.
+- Python toolchain workflow run `51723684706`: completed successfully.
+- Cocotb/RTL workflow run `51723684529`: completed successfully; the 10-test
+  regression passed after fixing the test expectation and read-only sampling.
+- Documentation workflow run `51723684375`: completed successfully.
+- Official GDS workflow run `51723684326`: still in progress in the LibreLane
+  `Build GDS` step at the time of this update. No physical result is claimed.
+
 ## Not yet verified
 
 The host has Python and Docker executables, but no running Docker daemon and no local Icarus, Verilator, Yosys, LibreLane, KLayout, Magic, or IHP PDK. The configured GitHub Actions are based on the current official `ttihp27a` template, but this workspace has no LogicLabs GitHub repository/remote or credentials with which to dispatch them. Consequently, this workspace does not claim RTL simulation, lint, synthesis, area, timing, place-and-route, GDS, DRC/LVS, Tiny Tapeout precheck, formal proof, gate-level simulation, or coverage results.
@@ -32,3 +44,4 @@ make -C test lint
 ```
 
 Then run the template's GDS workflow/container, retain the generated reports, and update the README and this status file with measured results only. Do not call the design fabrication-ready until precheck and the physical sign-off artifacts are present.
+
